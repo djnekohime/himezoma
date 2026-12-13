@@ -10,6 +10,7 @@
       "name": "今日は何の日（DJ猫姫 / DJ猫）",
       "note": "毎日の「今日は何の日」動画。",
       "accounts": [
+        { "name": "ひめかとゾーマの今日は何の日 YouTube（横動画・毎日更新）", "icon": "▶",  "handle": "", "url": "https://www.youtube.com/channel/UCRvOE_GGfbrBtNy9Vsk_tBQ" },
         { "name": "DJ猫姫 YouTube", "icon": "▶",  "handle": "@DJNEKOHIME", "url": "https://www.youtube.com/@DJNEKOHIME" },
         { "name": "DJ猫 YouTube",   "icon": "▶",  "handle": "",           "url": "https://www.youtube.com/channel/UCjvZsdBiQP1SLYddz7aiEbw" },
         { "name": "DJ猫姫 TikTok",  "icon": "🎵", "handle": "@djnekohime", "url": "https://www.tiktok.com/@djnekohime" },
@@ -51,6 +52,13 @@
       "note": "毎月のアニマル・ラップMVなど、音楽活動。",
       "accounts": [
         { "name": "Himezoma 音楽 YouTube", "icon": "▶", "handle": "@himekacat", "url": "https://www.youtube.com/@himekacat" }
+      ]
+    },
+    {
+      "name": "グッズ（SUZURI）",
+      "note": "ひめか＆ゾーマのオリジナルグッズ。",
+      "accounts": [
+        { "name": "ひめぞま SUZURIショップ", "icon": "🛍", "handle": "", "url": "https://suzuri.jp/Himezoma" }
       ]
     },
     {
