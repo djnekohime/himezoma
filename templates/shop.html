@@ -11,6 +11,12 @@
 <p class="lead">白猫ひめか＆黒猫ゾーマの世界から生まれた、テレビ・モニター画面に飾れるデジタルアートを、Etsyショップ「{{ site.shop.name }}」で販売する準備をしています。オープンしたら、ここでお知らせします。</p>
 {% endif %}
 
+{% if site.shop.booth_url %}
+<h2 class="block-title">BOOTH</h2>
+<p>ひめか＆ゾーマのBOOTHショップはこちら。日本円で購入できます。</p>
+<p><a class="btn" href="{{ site.shop.booth_url }}" target="_blank" rel="noopener">🛒 BOOTHショップを見る →</a></p>
+{% endif %}
+
 {% if products and site.shop.open %}
 <div class="cal-grid">
   {% for p in products %}
