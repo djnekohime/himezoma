@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.wp-head{background:rgba(255,255,255,.88);border-radius:18px;padding:12px 20px}
+.wp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.wp-tabs button{border:1px solid #d9b7c6;background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer}
+.wp-tabs button[aria-pressed="true"]{background:#c2477a;color:#fff}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wp-grid button{border:0;padding:0;background:none;cursor:pointer}
+.wp-grid img{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:14px;display:block}
+.wp-grid [hidden]{display:none}
+#wp-view{border:0;border-radius:18px;padding:16px;text-align:center;background:#1b1418;color:#f3e6ec;max-width:min(92vw,420px)}
+#wp-view::backdrop{background:rgba(0,0,0,.85)}
+#wp-view img{max-width:100%;max-height:68vh;border-radius:12px}
+#wp-view .btn{display:inline-block;margin:6px}
+</style>
+<div class="wp-head">
+<h1>ひめぞま スマホ壁紙（無料）</h1>
+<p class="lead">好きな画像をタップして「保存する」。個人のスマホの壁紙として、無料で使えます。画像の配り直しや販売はご遠慮ください。</p>
+</div>
+<div class="wp-tabs">
+  <button type="button" data-cat="" aria-pressed="true">すべて</button>
+  {% for c in categories %}<button type="button" data-cat="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+</div>
+<div class="wp-grid">
+  {% for w in wallpapers %}
+  <button type="button" data-id="{{ w.id }}" data-cat="{{ w.category }}">
+    <img src="/static/wallpaper/thumb/{{ w.id }}.jpg" alt="{{ w.category }}の壁紙 {{ loop.index }}" loading="lazy">
+  </button>
+  {% endfor %}
+</div>
+<dialog id="wp-view">
+  <img alt="壁紙の拡大表示">
+  <p>「保存する」を押すか、画像を長押しで保存</p>
+  <button type="button" class="btn" id="wp-save">保存する</button>
+  <button type="button" class="btn" id="wp-close">閉じる</button>
+</dialog>
+<script>
+(() => {
+  const view = document.getElementById("wp-view"), big = view.querySelector("img");
+  let file = null, url = "", name = "";
+  document.querySelector(".wp-grid").onclick = async e => {
+    const b = e.target.closest("button[data-id]"); if (!b) return;
+    url = `/static/wallpaper/full/${b.dataset.id}.jpg`; name = `himezoma_${b.dataset.id}.jpg`;
+    big.src = url; file = null; view.showModal();
+    const blob = await (await fetch(url)).blob();   // 共有は押した瞬間に呼ぶので、先に読んでおく
+    if (url.endsWith(b.dataset.id + ".jpg")) file = new File([blob], name, {type: "image/jpeg"});
+  };
+  document.getElementById("wp-save").onclick = () => {
+    const touch = matchMedia("(pointer:coarse)").matches;
+    if (touch && file && navigator.canShare?.({files: [file]})) { navigator.share({files: [file]}).catch(() => {}); return; }
+    const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  };
+  document.getElementById("wp-close").onclick = () => view.close();
+  document.querySelector(".wp-tabs").onclick = e => {
+    const t = e.target.closest("button"); if (!t) return;
+    document.querySelectorAll(".wp-tabs button").forEach(x => x.setAttribute("aria-pressed", x === t));
+    document.querySelectorAll(".wp-grid button").forEach(x => x.hidden = !!t.dataset.cat && x.dataset.cat !== t.dataset.cat);
+  };
+})();
+</script>
+{% endblock %}

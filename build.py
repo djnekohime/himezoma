@@ -139,7 +139,8 @@ def build(serve: bool = False) -> None:
             by_angle[it["angle"]].append({"day": x, "item": it})
 
     ctx = dict(site=site, month_labels=MONTH_LABELS, angles=ANGLES,
-               angle_label=ANGLE_LABEL, base=base)
+               angle_label=ANGLE_LABEL, base=base,
+               wallpapers=load_json("wallpaper.json", []))
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -228,6 +229,15 @@ def build(serve: bool = False) -> None:
         **ctx, breadcrumbs=[("ホーム", "/"), ("リンク", None)]))
     write("/music/index.html", env.get_template("music.html").render(
         **ctx, breadcrumbs=[("ホーム", "/"), ("HIMEZOMA / 音楽", None)]))
+    # 壁紙（画像が1枚もないうちは作らない）
+    if ctx["wallpapers"]:
+        write("/wallpaper/index.html", env.get_template("wallpaper.html").render(
+            **ctx, breadcrumbs=[("ホーム", "/"), ("スマホ壁紙", None)],
+            categories=list(dict.fromkeys(w["category"] for w in ctx["wallpapers"])),
+            og_title="無料スマホ壁紙｜ひめかとゾーマ",
+            og_description="猫のスマホ壁紙を無料でダウンロードできます。",
+            og_url=base + "/wallpaper/",
+            og_image=base + "/static/wallpaper/cover.jpg"))
     write("/shop/index.html", env.get_template("shop.html").render(
         **ctx, breadcrumbs=[("ホーム", "/"), ("SHOP", None)],
         products=load_json("shop.json", []),
